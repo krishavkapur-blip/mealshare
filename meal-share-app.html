@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MealShare — Food With Purpose</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6EE;
+    --warm: #F5EDD8;
+    --orange: #E8622A;
+    --orange-light: #F0875A;
+    --green: #2D6A4F;
+    --green-light: #40916C;
+    --charcoal: #1A1A1A;
+    --mid: #6B6459;
+    --gold: #C9A84C;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--charcoal);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--orange); }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: #999;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: rgba(255,255,255,0.08);
+    color: var(--cream);
+  }
+
+  .nav-btn.active { color: var(--orange-light); }
+
+  .charity-counter {
+    background: var(--green);
+    color: white;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* PAGES */
+  .page { display: none; animation: fadeIn 0.4s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--charcoal);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(232,98,42,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 50%;
+    height: 160%;
+    background: radial-gradient(circle, rgba(45,106,79,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(232,98,42,0.2);
+    color: var(--orange-light);
+    border: 1px solid rgba(232,98,42,0.3);
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--orange-light);
+  }
+
+  .hero p {
+    color: #AAA;
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 0.5rem;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--cream);
+    font-weight: 700;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 0.2rem;
+  }
+
+  /* MEAL TIMES */
+  .section { padding: 3rem 2rem; max-width: 1000px; margin: 0 auto; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-sub {
+    color: var(--mid);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .meal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .meal-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .meal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  .meal-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--charcoal);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .meal-badge.breakfast { background: var(--gold); color: var(--charcoal); }
+  .meal-badge.dinner { background: var(--charcoal); }
+
+  .meal-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #f0e6d0, #e8d5b0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+  }
+
+  .meal-body {
+    padding: 1.1rem;
+  }
+
+  .meal-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .meal-desc {
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.5;
+    margin-bottom: 0.9rem;
+  }
+
+  .meal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .meal-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--orange);
+  }
+
+  .add-btn {
+    background: var(--charcoal);
+    color: white;
+    border: none;
+    padding: 0.5rem 1.1rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .add-btn:hover { background: var(--orange); }
+
+  /* ORDER FORM */
+  .order-panel {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    margin-top: 2rem;
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--mid);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  input, select, textarea {
+    border: 1.5px solid #E8E2D9;
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--orange);
+  }
+
+  .cart-summary {
+    background: var(--warm);
+    border-radius: 12px;
+    padding: 1.2rem;
+    margin: 1.2rem 0;
+  }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .cart-item:last-child { border-bottom: none; }
+
+  .cart-item-name { font-weight: 500; }
+
+  .cart-remove {
+    background: none;
+    border: none;
+    color: var(--mid);
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+  }
+
+  .cart-remove:hover { color: var(--orange); }
+
+  .order-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding-top: 0.8rem;
+    margin-top: 0.3rem;
+    border-top: 2px solid rgba(0,0,0,0.08);
+  }
+
+  .charity-note {
+    background: linear-gradient(135deg, #d8f0e5, #c8e8d8);
+    border-left: 3px solid var(--green);
+    border-radius: 0 10px 10px 0;
+    padding: 0.8rem 1rem;
+    font-size: 0.85rem;
+    color: var(--green);
+    font-weight: 500;
+    margin: 0.8rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 0.95rem;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-primary:hover { background: #d4551f; transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .empty-cart {
+    text-align: center;
+    padding: 2rem;
+    color: var(--mid);
+  }
+
+  .empty-cart .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+  /* DONATION PAGE */
+  .donation-hero {
+    background: linear-gradient(135deg, var(--green) 0%, #1B4332 100%);
+    padding: 4rem 2rem;
+    text-align: center;
+    color: white;
+  }
+
+  .donation-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 0.8rem;
+  }
+
+  .donation-hero p {
+    color: rgba(255,255,255,0.75);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .impact-bar {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    height: 8px;
+    margin: 1.5rem auto;
+    max-width: 400px;
+    overflow: hidden;
+  }
+
+  .impact-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #74C69D, #52B788);
+    border-radius: 20px;
+    transition: width 1s ease;
+  }
+
+  .donation-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 540px;
+    margin: -2rem auto 3rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  }
+
+  .amount-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    margin: 1rem 0;
+  }
+
+  .amount-btn {
+    border: 2px solid #E8E2D9;
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 0.7rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+
+  .amount-btn:hover, .amount-btn.selected {
+    border-color: var(--green);
+    background: #d8f0e5;
+    color: var(--green);
+  }
+
+  .donation-range {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--mid);
+    margin-top: 0.3rem;
+  }
+
+  .impact-preview {
+    background: var(--warm);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+    color: var(--charcoal);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .impact-preview .icon { font-size: 1.4rem; }
+
+  .btn-donate {
+    background: var(--green);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-donate:hover { background: #245741; }
+
+  /* EOD DISTRIBUTION */
+  .eod-banner {
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: white;
+  }
+
+  .eod-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .eod-banner p {
+    color: #999;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .countdown-box {
+    display: inline-flex;
+    gap: 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1.2rem 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .count-unit { text-align: center; }
+
+  .count-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--orange-light);
+    line-height: 1;
+  }
+
+  .count-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-top: 0.2rem;
+  }
+
+  .distribution-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    padding: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .dist-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+
+  .dist-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+
+  .dist-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .dist-desc {
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  .dist-num {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--green);
+    margin: 0.5rem 0;
+  }
+
+  .how-it-works {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 2rem 3rem;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.7rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--orange), var(--green));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2rem;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.15rem;
+    top: 0.15rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--orange);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--orange);
+  }
+
+  .timeline-item:last-child .timeline-dot { background: var(--green); box-shadow: 0 0 0 2px var(--green); }
+
+  .timeline-time {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-item:last-child .timeline-time { color: var(--green); }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.88rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* SUCCESS MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .modal-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-body { color: var(--mid); line-height: 1.6; margin-bottom: 1.5rem; font-size: 0.93rem; }
+
+  .modal-close {
+    background: var(--charcoal);
+    color: white;
+    border: none;
+    padding: 0.7rem 2rem;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .pill { display: inline-block; background: var(--warm); border-radius: 20px; padding: 0.2rem 0.7rem; font-size: 0.8rem; color: var(--green); font-weight: 600; }
+
+  .error-msg { color: var(--orange); font-size: 0.83rem; margin-top: 0.3rem; display: none; }
+  .error-msg.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Meal<span>Share</span></div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('home')">🍽 Order</button>
+    <button class="nav-btn" onclick="showPage('donate')">💚 Donate</button>
+    <button class="nav-btn" onclick="showPage('eod')">🌙 End of Day</button>
+  </div>
+  <div class="charity-counter" id="charityTotal">💚 ₹<span id="charityAmt">0</span> to charity</div>
+</nav>
+
+<!-- HOME / ORDER PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-tag">🌅 Breakfast & 🌆 Dinner</div>
+    <h1>Food that <em>feeds</em><br>two tables</h1>
+    <p>Every meal you order helps feed someone in need. 15% of your payment goes directly to charity, and leftover meals reach those who need them most at day's end.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" id="totalOrders">0</div>
+        <div class="stat-label">Orders Today</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15%</div>
+        <div class="stat-label">Goes to Charity</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="mealsDonated">0</div>
+        <div class="stat-label">Meals Shared</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🌅 Breakfast Menu</div>
+    <div class="section-sub">Served until 11AM · Minimum order ₹100</div>
+    <div class="meal-grid">
+      <div class="meal-card" onclick="addToCart('Full English Breakfast', 200, '🥞')">
+        <span class="meal-badge breakfast">Breakfast</span>
+        <div class="meal-img">🥞</div>
+        <div class="meal-body">
+          <div class="meal-name">Full English Breakfast</div>
+          <div class="meal-desc">Eggs, toast, sausage, baked beans, and fresh juice to start your morning right.</div>
+          <div class="meal-footer">
+            <span class="meal-price">₹200</span>
+            <button class="add-btn">Add +</button>
+          </div>
+        </div>
+      </div>
+      <div class="meal-card" onclick="addToCart('Oatmeal & Fruits', 150, '🥣')">
+        <span class="meal-badge breakfast">Breakfast</span>
+        <div class="meal-img">🥣</div>
+        <div class="meal-body">
+          <div class="meal-name">Oatmeal & Fruits</div>
+          <div class="meal-desc">Warm oatmeal with seasonal fruits, honey drizzle, and a side of milk.</div>
+          <div class="meal-footer">
+            <span class="meal-price">₹150</span>
+            <button class="add-btn">Add +</button>
+          </div>
+        </div>
+      </div>
+      <div class="meal-card" onclick="addToCart('Veggie Wrap', 120, '🌯')">
+        <span class="meal-badge breakfast">Breakfast</span>
+        <div class="meal-img">🌯</div>
+        <div class="meal-body">
+          <div class="meal-name">Veggie Wrap</div>
+          <div class="meal-desc">Fresh vegetables, hummus, and cheese wrapped in a warm whole-wheat tortilla.</div>
+          <div class="meal-footer">
+            <span class="meal-price">₹120</span>
+            <button class="add-btn">Add +</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:2.5rem">🌆 Dinner Menu</div>
+    <div class="section-sub">Served from 5PM · Minimum order ₹100</div>
+    <div class="meal-grid">
+      <div class="meal-card" onclick="addToCart('Grilled Chicken & Rice', 200, '🍗')">
+        <span class="meal-badge dinner">Dinner</span>
+        <div class="meal-img">🍗</div>
+        <div class="meal-body">
+          <div class="meal-name">Grilled Chicken & Rice</div>
+          <div class="meal-desc">Juicy grilled chicken with steamed rice, roasted vegetables, and house sauce.</div>
+          <div class="meal-footer">
+            <span class="meal-price">₹200</span>
+            <button class="add-btn">Add +</button>
+          </div>
+        </div>
+      </div>
+      <div class="meal-card" onclick="addToCart('Lentil Dal & Roti', 130, '🫘')">
+        <span class="meal-badge dinner">Dinner</span>
+        <div class="meal-img">🫘</div>
+        <div class="meal-body">
+          <div class="meal-name">Lentil Dal & Roti</div>
+          <div class="meal-desc">Hearty spiced dal with fresh rotis, raita, and a seasonal sabzi.</div>
+          <div class="meal-footer">
+            <span class="meal-price">₹130</span>
+            <button class="add-btn">Add +</button>
+          </div>
+        </div>
+      </div>
+      <div class="meal-card" onclick="addToCart('Pasta Primavera', 170, '🍝')">
+        <span class="meal-badge dinner">Dinner</span>
+        <div class="meal-img">🍝</div>
+        <div class="meal-body">
+          <div class="meal-name">Pasta Primavera</div>
+          <div class="meal-desc">Seasonal vegetables tossed in olive oil and garlic over al-dente pasta.</div>
+          <div class="meal-footer">
+            <span class="meal-price">₹170</span>
+            <button class="add-btn">Add +</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER FORM -->
+    <div class="order-panel">
+      <div class="form-title">Your Order</div>
+
+      <div id="cartItems">
+        <div class="empty-cart">
+          <div class="icon">🛒</div>
+          <div>Add meals from the menu above to get started</div>
+        </div>
+      </div>
+
+      <div id="orderDetails" style="display:none">
+        <div class="charity-note">
+          🌱 15% of your order (₹<span id="charityShare">0</span>) goes directly to our charity partners
+        </div>
+
+        <div class="form-grid" style="margin-top:1.2rem">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="custName" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="custPhone" placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div class="form-group full">
+            <label>Delivery Address</label>
+            <input type="text" id="custAddr" placeholder="House/Flat no., Street, Area">
+          </div>
+          <div class="form-group">
+            <label>Meal Time</label>
+            <select id="mealTime">
+              <option value="">Select time</option>
+              <option value="breakfast">Breakfast (7AM–11AM)</option>
+              <option value="dinner">Dinner (6PM–10PM)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Payment</label>
+            <select id="payMethod">
+              <option value="">Select method</option>
+              <option value="upi">UPI</option>
+              <option value="card">Card</option>
+              <option value="cod">Cash on Delivery</option>
+            </select>
+          </div>
+        </div>
+        <div class="error-msg" id="orderError">⚠ Please fill all fields and ensure minimum order is ₹100</div>
+        <button class="btn-primary" onclick="placeOrder()">Place Order →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DONATION PAGE -->
+<div class="page" id="page-donate">
+  <div class="donation-hero">
+    <h2>Give a Meal,<br>Change a Day 🌱</h2>
+    <p>Your donation feeds families who can't afford a meal. Every rupee makes a real difference at the end of each day.</p>
+    <div class="impact-bar">
+      <div class="impact-fill" id="goalFill" style="width:0%"></div>
+    </div>
+    <small style="color:rgba(255,255,255,0.5)">₹<span id="donatedTotal">0</span> raised today · Goal: ₹10,000</small>
+  </div>
+
+  <div class="donation-card">
+    <div class="form-title">Make a Donation</div>
+    <label>Choose or enter an amount</label>
+    <div class="amount-options">
+      <button class="amount-btn" onclick="selectAmount(200)">₹200</button>
+      <button class="amount-btn" onclick="selectAmount(500)">₹500</button>
+      <button class="amount-btn" onclick="selectAmount(1000)">₹1,000</button>
+      <button class="amount-btn" onclick="selectAmount(1500)">₹1,500</button>
+      <button class="amount-btn" onclick="selectAmount(2000)">₹2,000</button>
+      <button class="amount-btn" onclick="selectAmount(3000)">₹3,000</button>
+    </div>
+
+    <div class="form-group" style="margin:0.8rem 0">
+      <label>Custom Amount (₹200 – ₹3,000)</label>
+      <input type="number" id="donateAmt" placeholder="Enter amount" min="200" max="3000" oninput="syncCustom()">
+      <div class="donation-range"><span>Min: ₹200</span><span>Max: ₹3,000</span></div>
+      <div class="error-msg" id="donateError">⚠ Amount must be between ₹200 and ₹3,000</div>
+    </div>
+
+    <div class="impact-preview" id="impactPreview" style="display:none">
+      <span class="icon">🍱</span>
+      <span id="impactText"></span>
+    </div>
+
+    <div class="form-grid" style="margin-bottom:1rem">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="donorName" placeholder="Anonymous OK">
+      </div>
+      <div class="form-group">
+        <label>Email (receipt)</label>
+        <input type="email" id="donorEmail" placeholder="you@email.com">
+      </div>
+    </div>
+
+    <button class="btn-donate" onclick="makeDonation()">Donate Now 💚</button>
+    <p style="text-align:center;font-size:0.78rem;color:#aaa;margin-top:0.8rem">100% of your donation goes to food distribution at end of day</p>
+  </div>
+</div>
+
+<!-- END OF DAY PAGE -->
+<div class="page" id="page-eod">
+  <div class="eod-banner">
+    <h2>End of Day Distribution 🌙</h2>
+    <p>When the day ends, leftover meals and charity funds go to those who need them most — shelters, families, and individuals in our community.</p>
+    <div class="countdown-box">
+      <div class="count-unit">
+        <div class="count-num" id="h">00</div>
+        <div class="count-label">Hours</div>
+      </div>
+      <div class="count-unit">
+        <div class="count-num" id="m">00</div>
+        <div class="count-label">Mins</div>
+      </div>
+      <div class="count-unit">
+        <div class="count-num" id="s">00</div>
+        <div class="count-label">Secs</div>
+      </div>
+    </div>
+    <p style="color:#666;font-size:0.82rem;margin-top:0.8rem">Until tonight's distribution</p>
+  </div>
+
+  <div class="distribution-grid">
+    <div class="dist-card">
+      <div class="dist-icon">🍱</div>
+      <div class="dist-title">Meals Ready to Share</div>
+      <div class="dist-num" id="mealsReady">0</div>
+      <div class="dist-desc">Surplus meals prepared for tonight's distribution to local shelters</div>
+    </div>
+    <div class="dist-card">
+      <div class="dist-icon">💰</div>
+      <div class="dist-title">Charity Fund Today</div>
+      <div class="dist-num">₹<span id="charityFund">0</span></div>
+      <div class="dist-desc">15% from orders + direct donations collected today</div>
+    </div>
+    <div class="dist-card">
+      <div class="dist-icon">👨‍👩‍👧</div>
+      <div class="dist-title">People Fed This Week</div>
+      <div class="dist-num" id="peopleFed">0</div>
+      <div class="dist-desc">Individuals and families who received a free meal this week</div>
+    </div>
+    <div class="dist-card">
+      <div class="dist-icon">🏘️</div>
+      <div class="dist-title">Partner Shelters</div>
+      <div class="dist-num">4</div>
+      <div class="dist-desc">Local shelters and community kitchens in our distribution network</div>
+    </div>
+  </div>
+
+  <div class="how-it-works">
+    <div class="section-title" style="margin-bottom:1.5rem">How It Works</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-time">7 AM – 11 AM</div>
+        <div class="timeline-title">Breakfast Orders</div>
+        <div class="timeline-desc">Customers order breakfast. Extra meals are logged. 15% of each payment is moved to the charity fund automatically.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-time">6 PM – 10 PM</div>
+        <div class="timeline-title">Dinner Service</div>
+        <div class="timeline-desc">Dinner orders go out. Surplus from both shifts is collected, packaged, and kept warm for distribution.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-time">9:30 PM</div>
+        <div class="timeline-title">Community Distribution</div>
+        <div class="timeline-desc">All remaining meals are delivered free of charge to partner shelters, community kitchens, and individuals flagged by social workers in the area.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-time">Daily Reset</div>
+        <div class="timeline-title">Funds Transferred to Charity</div>
+        <div class="timeline-desc">The day's charity fund is transferred to our verified NGO partners for groceries, nutrition programs, and the next day's community meals.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon" id="modalIcon">✅</div>
+    <div class="modal-title" id="modalTitle">Order Placed!</div>
+    <div class="modal-body" id="modalBody"></div>
+    <button class="modal-close" onclick="closeModal()">Done</button>
+  </div>
+</div>
+
+<script>
+  // State
+  let cart = [];
+  let totalOrders = 0;
+  let totalCharity = 0;
+  let totalDonations = 0;
+  let mealsDonated = 0;
+  let peopleFed = Math.floor(Math.random() * 40) + 20;
+
+  // Navigation
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    if (id === 'eod') updateEOD();
+  }
+
+  // Cart
+  function addToCart(name, price, icon) {
+    cart.push({ name, price, icon });
+    renderCart();
+  }
+
+  function removeFromCart(i) {
+    cart.splice(i, 1);
+    renderCart();
+  }
+
+  function renderCart() {
+    const el = document.getElementById('cartItems');
+    const detEl = document.getElementById('orderDetails');
+    
+    if (cart.length === 0) {
+      el.innerHTML = `<div class="empty-cart"><div class="icon">🛒</div><div>Add meals from the menu above to get started</div></div>`;
+      detEl.style.display = 'none';
+      return;
+    }
+
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    const charity = Math.round(total * 0.15);
+    document.getElementById('charityShare').textContent = charity;
+
+    let html = '<div class="cart-summary">';
+    cart.forEach((item, i) => {
+      html += `<div class="cart-item">
+        <span class="cart-item-name">${item.icon} ${item.name}</span>
+        <span>₹${item.price} <button class="cart-remove" onclick="removeFromCart(${i})">✕</button></span>
+      </div>`;
+    });
+    html += `<div class="order-total"><span>Total</span><span>₹${total}</span></div></div>`;
+    el.innerHTML = html;
+    detEl.style.display = 'block';
+  }
+
+  function placeOrder() {
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const addr = document.getElementById('custAddr').value.trim();
+    const time = document.getElementById('mealTime').value;
+    const pay = document.getElementById('payMethod').value;
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    const err = document.getElementById('orderError');
+
+    if (!name || !phone || !addr || !time || !pay || total < 100) {
+      err.classList.add('show');
+      return;
+    }
+    err.classList.remove('show');
+
+    const charity = Math.round(total * 0.15);
+    totalCharity += charity;
+    totalOrders++;
+    mealsDonated += cart.length;
+
+    updateStats();
+    cart = [];
+    renderCart();
+
+    ['custName','custPhone','custAddr'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('mealTime').value = '';
+    document.getElementById('payMethod').value = '';
+
+    showModal('🎉', 'Order Confirmed!',
+      `Your order of ₹${total} is on its way! <br><br>
+      <span class="pill">💚 ₹${charity} goes to charity</span><br><br>
+      Thank you for making a difference, ${name}. Your meal will be delivered for ${time}.`);
+  }
+
+  // Donations
+  let selectedAmt = 0;
+
+  function selectAmount(amt) {
+    selectedAmt = amt;
+    document.getElementById('donateAmt').value = amt;
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+    event.target.classList.add('selected');
+    updateImpact(amt);
+  }
+
+  function syncCustom() {
+    const val = parseInt(document.getElementById('donateAmt').value);
+    selectedAmt = val;
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+    updateImpact(val);
+  }
+
+  function updateImpact(val) {
+    const ip = document.getElementById('impactPreview');
+    const it = document.getElementById('impactText');
+    const err = document.getElementById('donateError');
+    if (val >= 200 && val <= 3000) {
+      const meals = Math.floor(val / 80);
+      it.textContent = `₹${val} can provide approx. ${meals} free meals to people in need tonight.`;
+      ip.style.display = 'flex';
+      err.classList.remove('show');
+    } else {
+      ip.style.display = 'none';
+      if (val) err.classList.add('show');
+    }
+  }
+
+  function makeDonation() {
+    const amt = parseInt(document.getElementById('donateAmt').value);
+    const err = document.getElementById('donateError');
+
+    if (!amt || amt < 200 || amt > 3000) {
+      err.classList.add('show');
+      return;
+    }
+
+    totalDonations += amt;
+    totalCharity += amt;
+    peopleFed += Math.floor(amt / 80);
+    updateStats();
+
+    const pct = Math.min((totalDonations / 10000) * 100, 100);
+    document.getElementById('goalFill').style.width = pct + '%';
+    document.getElementById('donatedTotal').textContent = totalDonations;
+
+    document.getElementById('donateAmt').value = '';
+    document.getElementById('donorName').value = '';
+    document.getElementById('donorEmail').value = '';
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById('impactPreview').style.display = 'none';
+
+    showModal('💚', 'Thank You!',
+      `Your donation of ₹${amt} has been received! <br><br>
+      The meals it provides will be distributed tonight to families and individuals in our community. Every rupee counts.`);
+  }
+
+  function updateStats() {
+    document.getElementById('charityAmt').textContent = totalCharity;
+    document.getElementById('totalOrders').textContent = totalOrders;
+    document.getElementById('mealsDonated').textContent = mealsDonated;
+    document.getElementById('mealsReady').textContent = mealsDonated;
+    document.getElementById('charityFund').textContent = totalCharity;
+    document.getElementById('peopleFed').textContent = peopleFed;
+  }
+
+  // Modal
+  function showModal(icon, title, body) {
+    document.getElementById('modalIcon').textContent = icon;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = body;
+    document.getElementById('modal').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+  }
+
+  // Countdown to 9:30 PM
+  function updateEOD() {
+    function tick() {
+      const now = new Date();
+      const target = new Date(now);
+      target.setHours(21, 30, 0, 0);
+      if (now >= target) target.setDate(target.getDate() + 1);
+      const diff = target - now;
+      const hh = Math.floor(diff / 3600000);
+      const mm = Math.floor((diff % 3600000) / 60000);
+      const ss = Math.floor((diff % 60000) / 1000);
+      document.getElementById('h').textContent = String(hh).padStart(2,'0');
+      document.getElementById('m').textContent = String(mm).padStart(2,'0');
+      document.getElementById('s').textContent = String(ss).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick, 1000);
+    updateStats();
+  }
+
+  // Init
+  updateStats();
+</script>
+</body>
+</html>
